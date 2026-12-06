@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { global } = useAppConfig()
+definePageMeta({ layout: 'v2' })
 
 const title = 'DVD Library – Assistance'
 const description = 'Aide et contact pour l’app DVD Library : questions fréquentes et assistance par e-mail.'
@@ -44,69 +44,20 @@ const faq = [
 </script>
 
 <template>
-  <UPage>
-    <UPageHero
-      title="Assistance"
-      description="DVD Library – application iOS de gestion de collection de DVD et Blu-ray."
-      :ui="{
-        title: '!mx-0 text-left',
-        description: '!mx-0 text-left',
-        links: 'justify-start'
-      }"
+  <AppDocPage
+    name="DVD Library"
+    tagline="Application iOS de gestion de collection de DVD et Blu-ray."
+    base="/dvd-library"
+    title="Assistance"
+    image="/dvdlibrary-square.png"
+  >
+    <AppDocFaq :items="faq" />
+    <AppDocContact
+      index="02"
+      title="Une autre question ?"
+      subject="DVD Library"
     >
-      <template #links>
-        <div class="flex flex-wrap items-center gap-2">
-          <UButton
-            label="Nous écrire"
-            icon="i-lucide-mail"
-            :to="`mailto:${global.email}?subject=DVD%20Library`"
-          />
-          <UButton
-            label="Politique de confidentialité"
-            color="neutral"
-            variant="outline"
-            to="/dvd-library/confidentialite"
-          />
-        </div>
-      </template>
-    </UPageHero>
-
-    <UPageSection
-      :ui="{
-        container: '!pt-0'
-      }"
-    >
-      <div class="max-w-2xl space-y-10">
-        <section class="space-y-3">
-          <h2 class="text-xl font-semibold text-highlighted">
-            Questions fréquentes
-          </h2>
-          <UAccordion
-            :items="faq"
-            type="multiple"
-            :ui="{
-              trigger: 'text-base',
-              body: 'text-muted leading-relaxed'
-            }"
-          />
-        </section>
-
-        <section class="space-y-3">
-          <h2 class="text-xl font-semibold text-highlighted">
-            Une autre question ?
-          </h2>
-          <p class="text-muted leading-relaxed">
-            Écrivez à
-            <ULink
-              :to="`mailto:${global.email}?subject=DVD%20Library`"
-              class="text-primary"
-            >
-              {{ global.email }}
-            </ULink>
-            en précisant votre modèle d’iPhone et, si possible, le code EAN du disque concerné. Une réponse vous sera apportée dans les meilleurs délais.
-          </p>
-        </section>
-      </div>
-    </UPageSection>
-  </UPage>
+      Écrivez-moi en précisant votre modèle d’iPhone et, si possible, le code EAN du disque concerné. Une réponse vous sera apportée dans les meilleurs délais.
+    </AppDocContact>
+  </AppDocPage>
 </template>

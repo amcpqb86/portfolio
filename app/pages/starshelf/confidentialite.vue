@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { global } = useAppConfig()
+definePageMeta({ layout: 'v2' })
 
 const title = 'Starshelf – Politique de confidentialité'
 const description = 'Comment l’app Starshelf traite vos données : sans publicité, sans pistage.'
@@ -75,67 +75,21 @@ const sections = [
 </script>
 
 <template>
-  <StarshelfTheme>
-    <UPage>
-      <UPageHero
-        title="Politique de confidentialité"
-        description="Starshelf – application iOS pour ranger ses favoris GitHub."
-        :ui="{
-          title: '!mx-0 text-left',
-          description: '!mx-0 text-left'
-        }"
-      >
-        <template #headline>
-          <img
-            src="/starshelf-square.png"
-            alt="Starshelf"
-            class="size-16 rounded-2xl"
-          >
-        </template>
-      </UPageHero>
-      <UPageSection
-        :ui="{
-          container: '!pt-0'
-        }"
-      >
-        <div class="max-w-2xl space-y-10">
-          <section
-            v-for="section in sections"
-            :key="section.title"
-            class="space-y-3"
-          >
-            <h2 class="text-xl font-semibold text-highlighted">
-              {{ section.title }}
-            </h2>
-            <p
-              v-for="(paragraph, index) in section.paragraphs"
-              :key="index"
-              class="text-muted leading-relaxed"
-            >
-              {{ paragraph }}
-            </p>
-          </section>
-
-          <section class="space-y-3">
-            <h2 class="text-xl font-semibold text-highlighted">
-              Contact
-            </h2>
-            <p class="text-muted leading-relaxed">
-              Pour toute question sur cette politique :
-              <ULink
-                :to="`mailto:${global.email}?subject=Starshelf`"
-                class="ss-link"
-              >
-                {{ global.email }}
-              </ULink>
-            </p>
-          </section>
-
-          <p class="text-sm text-dimmed">
-            Dernière mise à jour : 7 novembre 2026
-          </p>
-        </div>
-      </UPageSection>
-    </UPage>
-  </StarshelfTheme>
+  <AppDocPage
+    name="Starshelf"
+    tagline="Application iOS pour ranger ses favoris GitHub."
+    base="/starshelf"
+    title="Politique de confidentialité"
+    image="/starshelf-square.png"
+  >
+    <AppDocPolicy :sections="sections" />
+    <AppDocContact
+      :index="String(sections.length + 1).padStart(2, '0')"
+      title="Une question ?"
+      subject="Starshelf"
+      updated="7 novembre 2026"
+    >
+      Pour toute question sur cette politique, écrivez-moi.
+    </AppDocContact>
+  </AppDocPage>
 </template>

@@ -23,3 +23,26 @@
     background-color: #474747;
   }
 }
+
+/* ---- Portfolio (classe .v2 : layout v2 et header du site) ---- */
+
+/* Serif de la refonte (chargée automatiquement par @nuxt/fonts depuis Google Fonts) */
+.v2 .font-serif {
+  font-family: 'Merriweather', serif;
+  letter-spacing: -0.02em;
+}
+
+/* Couleur primaire de la refonte : #0042aa.
+   En thème sombre, une version éclaircie pour rester lisible sur fond noir. */
+.v2 {
+  --ui-primary: #0042aa;
+}
+.dark .v2 {
+  --ui-primary: color-mix(in oklch, #0042aa, white 40%);
+}
+
+/* Couleur de sélection de texte */
+:root .v2 ::selection {
+  color: #ffffff;
+  background-color: #0042aa;
+}

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { global } = useAppConfig()
+definePageMeta({ layout: 'v2' })
 
 const title = 'Starshelf – Assistance'
 const description = 'Aide et contact pour l’app Starshelf : questions fréquentes et assistance par e-mail.'
@@ -57,78 +57,20 @@ const faq = [
 </script>
 
 <template>
-  <StarshelfTheme>
-    <UPage>
-      <UPageHero
-        title="Assistance"
-        description="Starshelf – application iOS pour ranger ses favoris GitHub."
-        :ui="{
-          title: '!mx-0 text-left',
-          description: '!mx-0 text-left',
-          links: 'justify-start'
-        }"
-      >
-        <template #headline>
-          <img
-            src="/starshelf-square.png"
-            alt="Starshelf"
-            class="size-16 rounded-2xl"
-          >
-        </template>
-        <template #links>
-          <div class="flex flex-wrap items-center gap-2">
-            <UButton
-              label="Nous écrire"
-              icon="i-lucide-mail"
-              :to="`mailto:${global.email}?subject=Starshelf`"
-            />
-            <UButton
-              label="Politique de confidentialité"
-              color="neutral"
-              variant="outline"
-              to="/starshelf/confidentialite"
-            />
-          </div>
-        </template>
-      </UPageHero>
-
-      <UPageSection
-        :ui="{
-          container: '!pt-0'
-        }"
-      >
-        <div class="max-w-2xl space-y-10">
-          <section class="space-y-3">
-            <h2 class="text-xl font-semibold text-highlighted">
-              Questions fréquentes
-            </h2>
-            <UAccordion
-              :items="faq"
-              type="multiple"
-              :ui="{
-                trigger: 'text-base',
-                body: 'text-muted leading-relaxed'
-              }"
-            />
-          </section>
-
-          <section class="space-y-3">
-            <h2 class="text-xl font-semibold text-highlighted">
-              Une autre question ?
-            </h2>
-            <p class="text-muted leading-relaxed">
-              Écrivez à
-              <ULink
-                :to="`mailto:${global.email}?subject=Starshelf`"
-                class="ss-link"
-              >
-                {{ global.email }}
-              </ULink>
-              en précisant votre modèle d’iPhone ou d’iPad et, si possible, le repo concerné. Une réponse vous sera apportée dans les meilleurs délais.
-            </p>
-          </section>
-        </div>
-      </UPageSection>
-    </UPage>
-  </StarshelfTheme>
+  <AppDocPage
+    name="Starshelf"
+    tagline="Application iOS pour ranger ses favoris GitHub."
+    base="/starshelf"
+    title="Assistance"
+    image="/starshelf-square.png"
+  >
+    <AppDocFaq :items="faq" />
+    <AppDocContact
+      index="02"
+      title="Une autre question ?"
+      subject="Starshelf"
+    >
+      Écrivez-moi en précisant votre modèle d’iPhone ou d’iPad et, si possible, le repo concerné. Une réponse vous sera apportée dans les meilleurs délais.
+    </AppDocContact>
+  </AppDocPage>
 </template>

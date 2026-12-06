@@ -4,7 +4,7 @@
 <template>
   <div>
     <UContainer class="sm:border-x border-default pt-10">
-      <AppHeader :links="navLinks" />
+      <SiteHeader />
       <slot />
       <AppFooter />
     </UContainer>

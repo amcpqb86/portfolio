@@ -6,7 +6,18 @@ export default defineNuxtConfig({
     '@nuxt/content',
     '@vueuse/nuxt',
     'nuxt-og-image',
-    'motion-v/nuxt'
+    'motion-v/nuxt',
+    // L'ancienne version (/v1) n'est accessible qu'en dev : hors dev, ses routes
+    // sont retirées du routeur, donc /v1 renvoie une 404 en prod.
+    (_options, nuxt) => {
+      if (nuxt.options.dev) return
+      nuxt.hook('pages:extend', (pages) => {
+        for (let i = pages.length - 1; i >= 0; i--) {
+          const path = pages[i]!.path
+          if (path === '/v1' || path.startsWith('/v1/')) pages.splice(i, 1)
+        }
+      })
+    }
   ],
 
   devtools: {
