@@ -5,6 +5,9 @@ title: "Amélien Bernard Développeur \n Full-Stack"
 description: "Je conçois des applications web modernes pour démontrer mon savoir-faire, en alliant technique et simplicité d’utilisation."
 hero:
   images:
+    - src: /babioles-square.png
+      alt: Babioles
+      slug: babioles
     - src: /daktylo-square.png
       alt: Daktylo
       slug: daktylo
