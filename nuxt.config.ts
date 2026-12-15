@@ -58,7 +58,9 @@ export default defineNuxtConfig({
         '/dvd-library/confidentialite',
         '/dvd-library/assistance',
         '/starshelf/confidentialite',
-        '/starshelf/assistance'
+        '/starshelf/assistance',
+        '/sonar/confidentialite',
+        '/sonar/assistance'
       ],
       crawlLinks: true
     }

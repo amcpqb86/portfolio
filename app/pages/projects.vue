@@ -125,11 +125,11 @@ useSeoMeta({
         :key="project.id"
         class="border-b border-default"
       >
-        <a
-          :href="project.url"
-          target="_blank"
-          rel="noopener"
-          class="group grid grid-cols-[auto_1fr_auto] items-center gap-x-4 py-6 sm:grid-cols-[auto_1fr_3rem_4rem_auto] sm:gap-x-6"
+        <component
+          :is="project.url ? 'a' : 'div'"
+          v-bind="projectLink(project.url)"
+          :class="{ group: project.url }"
+          class="grid grid-cols-[auto_1fr_auto] items-center gap-x-4 py-6 sm:grid-cols-[auto_1fr_3rem_4rem_auto] sm:gap-x-6"
         >
           <img
             :src="`/${projectSlug(project.stem)}-square.png`"
@@ -158,13 +158,20 @@ useSeoMeta({
             {{ projectKind(project.stem) }}
           </span>
 
-          <span class="inline-flex size-10 items-center justify-center rounded-full border border-default text-muted transition-all duration-300 group-hover:border-primary group-hover:bg-primary group-hover:text-white">
+          <span
+            v-if="project.url"
+            class="inline-flex size-10 items-center justify-center rounded-full border border-default text-muted transition-all duration-300 group-hover:border-primary group-hover:bg-primary group-hover:text-white"
+          >
             <UIcon
               name="i-lucide-arrow-right"
               class="size-4"
             />
           </span>
-        </a>
+          <span
+            v-else
+            class="size-10"
+          />
+        </component>
       </li>
     </ul>
 
@@ -173,13 +180,13 @@ useSeoMeta({
       v-else
       class="grid gap-x-6 gap-y-10 pt-6 pb-24 sm:grid-cols-2 lg:grid-cols-3"
     >
-      <a
+      <component
+        :is="project.url ? 'a' : 'div'"
         v-for="project in filtered"
         :key="project.id"
-        :href="project.url"
-        target="_blank"
-        rel="noopener"
-        class="group block"
+        v-bind="projectLink(project.url)"
+        class="block"
+        :class="{ group: project.url }"
       >
         <div class="overflow-hidden rounded-xl border border-default bg-elevated">
           <img
@@ -194,9 +201,9 @@ useSeoMeta({
           <span class="shrink-0 font-mono text-xs text-muted">{{ projectKind(project.stem) }} · {{ projectYear(project.date) }}</span>
         </div>
         <p class="mt-1 text-xs text-muted">
-          {{ projectHost(project.url) }}
+          {{ project.url ? projectHost(project.url) : 'Bientôt disponible' }}
         </p>
-      </a>
+      </component>
     </div>
 
   </div>

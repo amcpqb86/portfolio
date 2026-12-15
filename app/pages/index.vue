@@ -128,11 +128,11 @@ useSeoMeta({
           :key="project.id"
           v-bind="inView((index % 2) * 0.1)"
         >
-          <a
-            :href="project.url"
-            target="_blank"
-            rel="noopener"
-            class="group block"
+          <component
+            :is="project.url ? 'a' : 'div'"
+            v-bind="projectLink(project.url)"
+            class="block"
+            :class="{ group: project.url }"
           >
             <div class="relative overflow-hidden rounded-2xl border border-default bg-elevated">
               <img
@@ -142,6 +142,7 @@ useSeoMeta({
                 class="aspect-[1200/630] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
               >
               <span
+                v-if="project.url"
                 class="absolute right-3 top-3 inline-flex size-9 items-center justify-center rounded-full bg-default/90 text-highlighted opacity-0 shadow-sm backdrop-blur transition-all duration-300 group-hover:opacity-100 group-hover:rotate-0 -rotate-45"
               >
                 <UIcon
@@ -161,7 +162,7 @@ useSeoMeta({
             <p class="mt-1 line-clamp-2 text-sm text-muted">
               {{ project.description }}
             </p>
-          </a>
+          </component>
         </Motion>
       </div>
     </section>
