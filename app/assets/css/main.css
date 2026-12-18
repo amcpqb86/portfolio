@@ -28,8 +28,8 @@
 
 /* Serif de la refonte (chargée automatiquement par @nuxt/fonts depuis Google Fonts) */
 .v2 .font-serif {
-  font-family: 'Merriweather', serif;
-  letter-spacing: -0.02em;
+  font-family: 'Vollkorn', serif;
+  letter-spacing: -0.01em;
 }
 
 /* Couleur primaire de la refonte : #0042aa.

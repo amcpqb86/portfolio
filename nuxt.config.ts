@@ -33,11 +33,19 @@ export default defineNuxtConfig({
 
   css: ['~/assets/css/main.css'],
 
+  // @nuxt/fonts (inclus avec @nuxt/ui) : graisses de Vollkorn à charger
+  fonts: {
+    families: [
+      { name: 'Vollkorn', provider: 'google', weights: [400, 500, 600, 700], styles: ['normal', 'italic'] }
+    ]
+  },
+
   app: {
     head: {
       title: "Amélien BERNARD",
       link: [
-        { rel: 'icon', type: 'image/png', href: '/_favicons/favicon-96x96.png' },
+        { rel: 'icon', type: 'image/svg+xml', href: '/_favicons/favicon.svg' },
+        { rel: 'icon', type: 'image/png', sizes: '96x96', href: '/_favicons/favicon-96x96.png' },
         { rel: 'shortcut icon', href: '/_favicons/favicon.ico' },
         { rel: 'apple-touch-icon', sizes: '180x180', href: '/_favicons/apple-touch-icon.png' },
         { rel: 'manifest', href: '/_favicons/site.webmanifest' },
